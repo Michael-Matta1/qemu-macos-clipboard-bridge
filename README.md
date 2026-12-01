@@ -374,6 +374,7 @@ systemctl --user restart clipboard-bridge.service      # without systemd: qmcb-c
 
 - **One VM at a time:** if you run two OSX-KVM instances simultaneously, only the first one detected will be bridged.
 - **Plain text only:** images and files are not synced, and only the regular clipboard (Ctrl+C / Ctrl+V) is synced, not the select-to-copy selection.
+- The watcher finds the guest's SSH port from a `hostfwd=tcp:…:PORT-:22` rule in the QEMU command line (user-mode networking). A VM reachable **only** through a bridge or tap interface has no such rule out of the box, so the bridge won't start automatically.
 
 ## License
 
